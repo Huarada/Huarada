@@ -117,15 +117,15 @@ Estas contagens mostram atividade pública. Os projetos acima trazem o contexto 
 ### Últimas PRs mescladas
 
 <!-- prs:start -->
+- [docs: register the BO1 coaching bugs and bring the project docs up to date](https://github.com/Huarada/professor-VGC/pull/114)<br><sub>Huarada/professor-VGC, mesclada em 30/11/2026</sub>
 - [test(bo1): pass/fail checkup of the six coaching fixes on every downloaded game](https://github.com/Huarada/professor-VGC/pull/113)<br><sub>Huarada/professor-VGC, mesclada em 28/11/2026</sub>
 - [feat(testbench): pick fresh public replays from any folder (--fresh-dir)](https://github.com/Huarada/professor-VGC/pull/112)<br><sub>Huarada/professor-VGC, mesclada em 27/11/2026</sub>
-- [fix(bo1): keep the turning-point section out of answers whose question does not ask for it](https://github.com/Huarada/professor-VGC/pull/111)<br><sub>Huarada/professor-VGC, mesclada em 27/11/2026</sub>
 <!-- prs:end -->
 
 ### ADRs mais recentes
 
 <!-- notas:start -->
-- **professor-VGC**, ADR 088: [A pass/fail checkup of the six BO1 coaching fixes over every downloaded game](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-088---a-passfail-checkup-of-the-six-bo1-coaching-fixes-over-every-downloaded-game)
+- **professor-VGC**, ADR 089: [Register of the BO1 coaching bugs, fixes and improvements (six review points)](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-089--register-of-the-bo1-coaching-bugs-fixes-and-improvements-six-review-points)
 - **FLAMSA**, ADR 0190: [Publish and verify finite research attention pulses](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/ADR.md#adr-0190---publish-and-verify-finite-research-attention-pulses)
 - **vocal-stress-copilot**, ADR 053: [Pin dependency versions and add a GitHub Actions CI workflow](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-053--pin-dependency-versions-and-add-a-github-actions-ci-workflow)
 <!-- notas:end -->
