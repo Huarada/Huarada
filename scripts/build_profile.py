@@ -1,10 +1,10 @@
 """Atualiza as seções dinâmicas dos READMEs (inglês e português) e os SVGs. Usa só a biblioteca padrão.
 
-Uso: GITHUB_TOKEN=... python scripts/build_profile.py
+Uso: GITHUB_TOKEN=... python scripts/build_profile.py\nBanners locais: python scripts/build_profile.py --banners-only
 """
 
+import argparse
 import json
-import math
 import os
 import re
 import urllib.request
@@ -18,135 +18,182 @@ USER = "Huarada"
 ROOT = Path(__file__).resolve().parent.parent
 BRT = timezone(timedelta(hours=-3))
 
-# repositório -> (workflow de CI, arquivo de ADRs). Os marcos ficam em TEXT, na mesma ordem.
+# Projetos com registro de decisões técnicas.
 PROJECTS = {
-    "professor-VGC": ("ci.yml", "ADR.md"),
-    "FLAMSA": (None, "docs/ADR.md"),
-    "vocal-stress-copilot": ("tests.yml", "ADR.md"),
-    "finstatement": (None, None),
+    "professor-VGC": "ADR.md",
+    "FLAMSA": "docs/ADR.md",
+    "vocal-stress-copilot": "ADR.md",
 }
-
-# Banner: (skills da área, skills de outras áreas usadas junto nos projetos). Nomes e frases em TEXT.
-AREAS = [
-    (
-        ["Google ADK", "LangChain", "LangGraph", "RAG", "Tool calling", "OpenAI, Gemini", "Voice agents"],
-        ["Python", "FastAPI", "Pydantic", "WebSockets", "Cloud Run"],
-    ),
-    (
-        ["Python", "Java", "FastAPI", "Node.js", "SQL", "Pydantic", "Clean Architecture"],
-        ["REST APIs", "WebSockets", "pytest", "Docker", "Firestore"],
-    ),
-    (
-        ["Cloud Run", "Cloud Tasks", "Firestore", "AWS", "Docker", "GitHub Actions", "pytest"],
-        ["Python", "FastAPI", "Node.js"],
-    ),
-    (
-        ["Salesforce", "Apex", "SOQL", "SAP API", "WhatsApp", "REST APIs", "WebSockets"],
-        ["Cloud Run"],
-    ),
-]
-
-# Eixos do radar: prefixos de Conventional Commits nos títulos das PRs.
-PR_TYPES = ["feat", "fix", "test", "refactor", "docs"]
 
 TEXT = {
     "en": {
         "readme": "README.md",
-        "months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+        "months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ],
         "date": "{month} {d.day}, {d.year}",
         "point": ".",
-        "milestones": [
-            "No range excluded the true value: 7,920 of 7,920 in simulated series",
-            "1,615 curated records from 15 NASA investigations",
-            "Voice agent submitted to the AssemblyAI hackathon",
-            "From 3 hours to 30 seconds per investor relations report",
-        ],
-        "table": "| Project | Milestone | Stars | Merged PRs | Last push | CI |",
-        "no_ci": "No CI",
         "merged_on": "merged on",
-        "role": "Back-end engineer and AI integration",
-        "improving": "Always improving at building AI into products and systems",
-        "rest": "From the API to the language model, in complete products",
-        "areas": [
-            ("Generative AI", "Agents and LLMs that answer from validated data"),
-            ("Back-end", "APIs and services with clear architecture and automated tests"),
-            ("Cloud, delivery", "Containerized services with queues and continuous integration"),
-            ("Integrations", "CRM, invoices and messaging connected by back-end services"),
-        ],
-        "own": "Skills in this area",
-        "shared": "Skills from other areas, used together",
+        "role": "Back-end engineering & AI integration",
+        "banner_desc": "APIs, agents and cloud services. Built around validation and measurable results.",
         "total": "{} contributions in 12 months",
         "merged_total": "{} public PRs merged since the account was created",
         "weekly": "Contributions per week",
-        "stats": "GitHub stats",
-        "stats_note": "Public data. Grade: GitHub Readme Stats",
-        "stats_rows": ["Stars", "Commits (12 months)", "PRs opened", "PRs merged", "Active repos (12 months)"],
-        "grade": "Grade",
-        "languages": "Most used languages",
+        "stats": "Public activity",
+        "stats_note": "Activity counts, not a skill assessment",
+        "stats_rows": [
+            "Commits (12 months)",
+            "PRs opened (all time)",
+            "PRs merged (all time)",
+            "Active repos (12 months)"
+        ],
+        "languages": "Project languages",
         "languages_note": "By code size, in 4 featured projects",
         "other": "Other",
-        "overview": "Activity overview",
-        "overview_note": "Public activity. Left: last 12 months. Right: latest merged PRs.",
-        "by_repo": "Commits and PRs by repository",
-        "more_repos": "Other repositories: {}",
-        "metrics": ["Active days", "Longest streak", "Commits / PRs"],
-        "days": "{} days",
-        "by_type": "Type of the latest {} merged PRs",
-        "types": ["Features", "Fixes", "Tests", "Refactoring", "Docs"],
-        "other_types": "Other types: {}%",
+        "result": "Evidence",
+        "evidence_link": "Method and context",
+        "source": "Code",
+        "documentation": "Documentation",
+        "demo": "Try the app",
+        "projects": [
+            {
+                "name": "professor-VGC",
+                "title": "ProfessorVGC · Evidence-based battle analysis",
+                "summary": "Reconstructs Pokémon VGC replays, calculates damage and constrains hidden stat investment before an LLM explains the evidence.",
+                "result": "Historical explanation benchmark: claim accuracy rose from **52% to 61% over 40 matches**. This evaluates archived explanations, not current spread inference.",
+                "stack": "Python · FastAPI · Node.js · Google ADK · Cloud Run",
+                "evidence": "docs/validation-evidence.md",
+                "documentation": "docs/bo3-inference/README.md",
+                "demo": "https://professorvgc-343221942380.us-central1.run.app/"
+            },
+            {
+                "name": "FLAMSA",
+                "title": "FLAMSA · Scientific data and source-grounded answers",
+                "summary": "Explores NASA combustion investigations with deterministic ranking, document retrieval and citation validation. Built for NASA Space Apps 2026.",
+                "result": "**1,615 curated records from 15 investigations**, plus 2,390 searchable passages from 20 scientific documents.",
+                "stack": "Python · LangChain · LangGraph · RAG · Data validation",
+                "evidence": "README.md#4-nasa-data-and-how-we-use-it",
+                "documentation": "docs/specs/ai-orchestration-contracts.md",
+                "demo": "https://www.flamsa.earth"
+            },
+            {
+                "name": "vocal-stress-copilot",
+                "title": "Vocal Stress Co-Pilot · Real-time voice agents",
+                "summary": "Connects transcription, acoustic signals and two agents: the interviewer cannot access scores; a separate analyst explains evidence to a human reviewer.",
+                "result": "**Two agents with separate access to evidence**, implemented for the AssemblyAI hackathon. Voice signals describe arousal, not whether someone is telling the truth.",
+                "stack": "Python · AssemblyAI · WebSockets · Tool calling",
+                "evidence": "ADR.md#adr-002",
+                "documentation": "ARCHITECTURE.md"
+            },
+            {
+                "name": "finstatement",
+                "title": "FinStatement · Financial reports into structured data",
+                "summary": "Extracts financial statements from text-based PDFs, calculates metrics and exports spreadsheets, with optional LLM analysis grounded in the extracted numbers.",
+                "result": "The documented flow extracts data in **about 2 seconds**, with optional AI analysis adding **20–30 seconds**.",
+                "stack": "Python · PDF extraction · REST APIs · LLM integration",
+                "evidence": "README.md#como-usar",
+                "documentation": "README.md"
+            }
+        ]
     },
     "pt": {
         "readme": "README.pt-BR.md",
-        "months": "jan fev mar abr mai jun jul ago set out nov dez".split(),
+        "months": [
+            "jan",
+            "fev",
+            "mar",
+            "abr",
+            "mai",
+            "jun",
+            "jul",
+            "ago",
+            "set",
+            "out",
+            "nov",
+            "dez"
+        ],
         "date": "{d.day:02}/{d.month:02}/{d.year}",
         "point": ",",
-        "milestones": [
-            "Nenhum intervalo excluiu o valor real: 7.920 de 7.920 em séries simuladas",
-            "1.615 registros curados de 15 investigações da NASA",
-            "Agente de voz entregue no hackathon da AssemblyAI",
-            "De 3 horas para 30 segundos por relatório de RI",
-        ],
-        "table": "| Projeto | Marco | Estrelas | PRs mescladas | Último push | CI |",
-        "no_ci": "Sem CI",
         "merged_on": "mesclada em",
-        "role": "Engenheiro back-end e integração de IA",
-        "improving": "Em constante aperfeiçoamento em IA integrada a produtos e sistemas",
-        "rest": "Da API ao modelo de linguagem, em produtos completos",
-        "areas": [
-            ("IA generativa", "Agentes e LLMs que respondem com base em dados validados"),
-            ("Back-end", "APIs e serviços com arquitetura clara e testes automatizados"),
-            ("Nuvem e entrega", "Serviços em contêineres, com filas e integração contínua"),
-            ("Integrações", "CRM, faturas e mensagens conectados por serviços de back-end"),
-        ],
-        "own": "Skills da área",
-        "shared": "Skills de outras áreas, usadas em conjunto",
+        "role": "Engenharia back-end e integração de IA",
+        "banner_desc": "APIs, agentes e serviços em nuvem. Com validação e resultados mensuráveis.",
         "total": "{} contribuições em 12 meses",
         "merged_total": "{} PRs públicas mescladas desde o início da conta",
         "weekly": "Contribuições por semana",
-        "stats": "Estatísticas do GitHub",
-        "stats_note": "Dados públicos. Nota: GitHub Readme Stats",
-        "stats_rows": ["Estrelas", "Commits (12 meses)", "PRs criadas", "PRs mescladas", "Repos ativos (12 meses)"],
-        "grade": "Nota",
-        "languages": "Linguagens mais usadas",
+        "stats": "Atividade pública",
+        "stats_note": "Contagens de atividade, sem nota de habilidade",
+        "stats_rows": [
+            "Commits (12 meses)",
+            "PRs criadas (total)",
+            "PRs mescladas (total)",
+            "Repos ativos (12 meses)"
+        ],
+        "languages": "Linguagens dos projetos",
         "languages_note": "Por tamanho do código, em 4 projetos",
         "other": "Outras",
-        "overview": "Visão geral da atividade",
-        "overview_note": "Atividade pública. À esquerda: 12 meses. À direita: últimas PRs mescladas.",
-        "by_repo": "Commits e PRs por repositório",
-        "more_repos": "Outros repositórios: {}",
-        "metrics": ["Dias ativos", "Maior sequência", "Commits / PRs"],
-        "days": "{} dias",
-        "by_type": "Tipo das últimas {} PRs mescladas",
-        "types": ["Recursos", "Correções", "Testes", "Refatoração", "Docs"],
-        "other_types": "Outros tipos: {}%",
-    },
+        "result": "Evidência",
+        "evidence_link": "Método e contexto",
+        "source": "Código",
+        "documentation": "Documentação",
+        "demo": "Experimentar",
+        "projects": [
+            {
+                "name": "professor-VGC",
+                "title": "ProfessorVGC · Análise de partidas com evidências",
+                "summary": "Reconstrói replays de Pokémon VGC, calcula dano e restringe o investimento oculto em atributos antes de um LLM explicar as evidências.",
+                "result": "Avaliação histórica de explicações: acurácia de **52% para 61% em 40 partidas**. O teste avalia as explicações arquivadas, não a inferência atual de atributos.",
+                "stack": "Python · FastAPI · Node.js · Google ADK · Cloud Run",
+                "evidence": "docs/validation-evidence.md",
+                "documentation": "docs/bo3-inference/README.md",
+                "demo": "https://professorvgc-343221942380.us-central1.run.app/"
+            },
+            {
+                "name": "FLAMSA",
+                "title": "FLAMSA · Dados científicos e respostas com fontes",
+                "summary": "Explora investigações de combustão da NASA com ranking determinístico, busca em documentos e validação de citações. Feito para o NASA Space Apps 2026.",
+                "result": "**1.615 registros curados de 15 investigações**, além de 2.390 trechos pesquisáveis de 20 documentos científicos.",
+                "stack": "Python · LangChain · LangGraph · RAG · Validação de dados",
+                "evidence": "README.md#4-nasa-data-and-how-we-use-it",
+                "documentation": "docs/specs/ai-orchestration-contracts.md",
+                "demo": "https://www.flamsa.earth"
+            },
+            {
+                "name": "vocal-stress-copilot",
+                "title": "Vocal Stress Co-Pilot · Agentes de voz em tempo real",
+                "summary": "Conecta transcrição, sinais acústicos e dois agentes: o entrevistador não acessa as pontuações; um analista separado explica as evidências para revisão humana.",
+                "result": "**Dois agentes com acesso separado às evidências**, implementados para o hackathon da AssemblyAI. Os sinais de voz descrevem ativação emocional, não a veracidade da fala.",
+                "stack": "Python · AssemblyAI · WebSockets · Tool calling",
+                "evidence": "ADR.md#adr-002",
+                "documentation": "ARCHITECTURE.md"
+            },
+            {
+                "name": "finstatement",
+                "title": "FinStatement · De relatórios a dados estruturados",
+                "summary": "Extrai demonstrações financeiras de PDFs com texto, calcula indicadores e exporta planilhas, com análise opcional por LLM baseada nos números extraídos.",
+                "result": "O fluxo documentado extrai dados em **cerca de 2 segundos**, com **20–30 segundos adicionais** para a análise opcional de IA.",
+                "stack": "Python · Extração de PDFs · APIs REST · Integração de LLMs",
+                "evidence": "README.md#como-usar",
+                "documentation": "README.md"
+            }
+        ]
+    }
 }
 
 # is:public nas buscas e isPrivate nos repositórios: um token pessoal não pode vazar dados privados.
 QUERY = """
-query($login: String!, $merged: String!, $opened: String!, $issues: String!) {
+query($login: String!, $merged: String!, $opened: String!) {
   user(login: $login) {
-    followers { totalCount }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -154,19 +201,8 @@ query($login: String!, $merged: String!, $opened: String!, $issues: String!) {
       }
       commits: commitContributionsByRepository(maxRepositories: 100) { ...count }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
-      nodes {
-        name stargazerCount pushedAt
-        pullRequests(states: MERGED) { totalCount }
-        languages(first: 20) { edges { size node { name } } }
-      }
-    }
     prs: contributionsCollection {
       byRepo: pullRequestContributionsByRepository(maxRepositories: 100) {
-        repository { name isPrivate }
-        contributions { totalCount }
-      }
-      reviews: pullRequestReviewContributionsByRepository(maxRepositories: 100) {
         repository { name isPrivate }
         contributions { totalCount }
       }
@@ -177,7 +213,6 @@ query($login: String!, $merged: String!, $opened: String!, $issues: String!) {
     nodes { ... on PullRequest { title url mergedAt repository { nameWithOwner } } }
   }
   opened: search(query: $opened, type: ISSUE) { issueCount }
-  issues: search(query: $issues, type: ISSUE) { issueCount }
 }
 fragment count on CommitContributionsByRepository {
   repository { name isPrivate }
@@ -197,8 +232,7 @@ THEMES = {
 }  # fmt: skip
 
 SANS = "font-family=\"-apple-system,'Segoe UI',Helvetica,Arial,sans-serif\""
-# "Lucas Harada" em Barlow Semi Condensed SemiBold (licença OFL), convertido em curvas.
-NAME = (Path(__file__).parent / "name-outline.txt").read_text(encoding="utf-8")
+# Banners editáveis: https://www.figma.com/design/fNTg8CP0mbK506Impq0FOV
 
 
 def fetch(url, token=None, body=None):
@@ -215,7 +249,6 @@ def fetch_github(token):
         "login": USER,
         "merged": f"author:{USER} is:pr is:merged is:public sort:created-desc",
         "opened": f"author:{USER} is:pr is:public",
-        "issues": f"author:{USER} is:issue is:public",
     }
     body = json.dumps({"query": QUERY, "variables": variables}).encode()
     result = json.loads(fetch("https://api.github.com/graphql", token, body))
@@ -257,19 +290,22 @@ def replace_section(readme, name, content):
     return f"{before}{start}\n{content}\n{end}{after}"
 
 
-def repos_table(repos, t):
-    rows = [t["table"], "|---|---|--:|--:|---|---|"]
-    for (name, (workflow, _)), milestone in zip(PROJECTS.items(), t["milestones"], strict=True):
-        repo, url = repos[name], f"https://github.com/{USER}/{name}"
-        ci = t["no_ci"]
-        if workflow:
-            run = f"{url}/actions/workflows/{workflow}"
-            ci = f"[![CI: {name}]({run}/badge.svg)]({run})"
-        rows.append(
-            f"| [{name}]({url}) | {milestone} | {repo['stargazerCount']} "
-            f"| {repo['pullRequests']['totalCount']} | {day(repo['pushedAt'], t)} | {ci} |"
+def project_blocks(t):
+    """Projetos editoriais: o cron preserva descrições e links de evidência."""
+    blocks = []
+    for project in t["projects"]:
+        url = f"https://github.com/{USER}/{project['name']}"
+        links = [f"[{t['source']}]({url})",
+                 f"[{t['documentation']}]({url}/blob/HEAD/{project['documentation']})"]
+        if project.get("demo"):
+            links.append(f"[{t['demo']}]({project['demo']})")
+        blocks.append(
+            f"### {project['title']}\n\n{project['summary']}\n\n"
+            f"**{t['result']}:** {project['result']} "
+            f"[{t['evidence_link']}]({url}/blob/HEAD/{project['evidence']})\n\n"
+            f"<sub>{project['stack']}</sub>\n\n" + " · ".join(links)
         )
-    return "\n".join(rows)
+    return "\n\n".join(blocks)
 
 
 def merged_list(prs, t):
@@ -300,75 +336,23 @@ def medium_list(feed):
     return "\n".join(lines[:5])
 
 
-def hero_svg(c, t):
-    def x(column):
-        return 24 + column * 211
-
-    cells = {
-        skill: (x(column), 318 + row * 38)
-        for column, (skills, _) in enumerate(AREAS)
-        for row, skill in enumerate(skills)
-    }
-
-    def label(skill, fill):
-        left, top = cells[skill]
-        return f'<text x="{left + 10}" y="{top + 23}" fill="{fill}">{skill}</text>'
-
-    def lit(skill, color):
-        left, top = cells[skill]
-        return (
-            f'<rect x="{left}" y="{top}" width="199" height="32" rx="4" fill="{color}"/>'
-            + label(skill, c["on"])
-        )
-
-    heads, layers, phrases = [], [], []
-    for i, ((name, phrase), (own, shared)) in enumerate(zip(t["areas"], AREAS, strict=True)):
-        # Atraso negativo: as quatro áreas já começam defasadas, sem espera.
-        delay = f'style="animation-delay:{i * 4 - 16}s"'
-        heads.append(f'<text x="{x(i) + 10}" y="294">{name}</text>')
-        layers.append(
-            f'<g class="area" {delay}>'
-            f'<rect x="{x(i)}" y="304" width="199" height="4" fill="{c["code"]}"/>'
-            + "".join(lit(skill, c["code"]) for skill in own)
-            + "".join(lit(skill, c["model"]) for skill in shared)
-            + "</g>"
-        )
-        phrases.append(f'<text class="phrase" {delay} x="24" y="248">{phrase}</text>')
-    skills = "".join(label(skill, c["ink"]) for skill in cells)
-    summary = "; ".join(f"{name}: {', '.join(own)}" for (name, _), (own, _) in zip(t["areas"], AREAS))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 640" role="img" aria-labelledby="t d">
-<title id="t">Lucas Harada. {t['role']}</title>
-<desc id="d">{summary}.</desc>
-<style>
-.area, .phrase, .legend {{ opacity: 0; }}
-@media (prefers-reduced-motion: no-preference) {{
-  .area {{ animation: area 16s linear infinite; }}
-  .phrase {{ animation: phrase 16s linear infinite; }}
-  .rest {{ opacity: 0; }}
-  .legend {{ opacity: 1; }}
-}}
-@keyframes area {{ 0% {{ opacity: 0; }} 2.5%, 25% {{ opacity: 1; }} 27.5%, 100% {{ opacity: 0; }} }}
-@keyframes phrase {{ 0%, 2% {{ opacity: 0; }} 4%, 23% {{ opacity: 1; }} 25%, 100% {{ opacity: 0; }} }}
-</style>
-<rect width="880" height="640" rx="10" fill="{c['bg']}"/>
-<path transform="translate(17 104) scale(1.1)" d="{NAME}" fill="{c['ink']}"/>
-<g {SANS} fill="{c['ink']}">
-<text x="24" y="152" font-size="28" font-weight="600">{t['role']}</text>
-<text x="24" y="187" font-size="22" fill="{c['muted']}">{t['improving']}</text>
-<path d="M24 212H856" stroke="{c['line']}" stroke-width="2"/>
-<g font-size="22">
-<text class="rest" x="24" y="248">{t['rest']}</text>
-{''.join(phrases)}
-</g>
-<g font-size="22" font-weight="600">{''.join(heads)}</g>
-<g font-size="21">{skills}{''.join(layers)}</g>
-<g class="legend" font-size="18" fill="{c['muted']}">
-<rect x="24" y="602" width="18" height="18" rx="3" fill="{c['code']}"/><text x="52" y="617">{t['own']}</text>
-<rect x="235" y="602" width="18" height="18" rx="3" fill="{c['model']}"/><text x="263" y="617">{t['shared']}</text>
-</g>
-</g>
-</svg>
-"""
+def hero_svg(c, t, mobile=False):
+    """Vetores exportados do Figma; texto em curvas mantém a fonte no GitHub."""
+    lang = "en" if t["readme"] == "README.md" else "pt"
+    variant = "-mobile" if mobile else ""
+    svg = (ROOT / f"scripts/banners/hero-{lang}{variant}.svg").read_text(encoding="utf-8")
+    for original, token in {
+        "#E6EEEE": "bg", "#12333A": "ink", "#4A676B": "muted",
+        "#00809C": "code", "#C3D3D4": "line",
+    }.items():
+        svg = svg.replace(original, c[token])
+    svg = svg.replace(
+        "<svg ", '<svg role="img" aria-labelledby="hero-title hero-desc" ', 1
+    )
+    title = escape(f"Lucas Harada — {t['role']}")
+    description = escape(t["banner_desc"])
+    return svg.replace(">", f'><title id="hero-title">{title}</title>'
+                       f'<desc id="hero-desc">{description}</desc>', 1).rstrip() + "\n"
 
 
 def card(c, width, height, title, note, body):
@@ -388,147 +372,13 @@ def percent(part, whole):
     return 100 * part / whole if whole else 0
 
 
-def grade(commits, prs, issues, reviews, stars, followers):
-    """(nota, percentil) pela fórmula do GitHub Readme Stats (MIT); percentil menor é melhor.
-
-    https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js
-    """
-
-    def exponential(x):
-        return 1 - 2**-x
-
-    def log_normal(x):
-        return x / (1 + x)
-
-    score = (
-        2 * exponential(commits / 250)
-        + 3 * exponential(prs / 50)
-        + exponential(issues / 25)
-        + exponential(reviews / 2)
-        + 4 * log_normal(stars / 50)
-        + log_normal(followers / 10)
-    )
-    percentile = (1 - score / 12) * 100
-    limits = [1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100]
-    levels = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C"]
-    return next(level for limit, level in zip(limits, levels) if percentile <= limit), percentile
-
-
-def stats_svg(c, t, values, level, percentile):
+def stats_svg(c, t, values):
     rows = "".join(
         f'<text x="24" y="{122 + i * 36}">{label}</text>'
-        f'<text x="276" y="{122 + i * 36}" text-anchor="end" font-weight="600">{value}</text>'
+        f'<text x="416" y="{122 + i * 36}" text-anchor="end" font-weight="600">{value}</text>'
         for i, (label, value) in enumerate(zip(t["stats_rows"], values, strict=True))
     )
-    ring = 'cx="360" cy="176" r="50" fill="none" stroke-width="10"'
-    body = (
-        f'{rows}<circle {ring} stroke="{c["line"]}"/>'
-        f'<circle {ring} stroke="{c["code"]}" pathLength="100" stroke-dasharray="{100 - percentile:.1f} 100" '
-        f'transform="rotate(-90 360 176)"/>'
-        f'<text x="360" y="188" text-anchor="middle" font-size="34" font-weight="700">{level}</text>'
-        f'<text x="360" y="258" text-anchor="middle" fill="{c["muted"]}">{t["grade"]}</text>'
-    )
-    return card(c, 440, 300, t["stats"], t["stats_note"], body)
-
-
-def language_shares(repos):
-    """As cinco maiores linguagens e o restante (chave None), em % dos bytes dos projetos em destaque."""
-    sizes = Counter()
-    for name in PROJECTS:
-        for edge in repos[name]["languages"]["edges"]:
-            sizes[edge["node"]["name"]] += edge["size"]
-    total, top = sum(sizes.values()), sizes.most_common(5)
-    shares = [(name, percent(size, total)) for name, size in top]
-    if len(sizes) > 5:
-        shares.append((None, percent(total - sum(size for _, size in top), total)))
-    return shares
-
-
-def languages_svg(c, t, shares):
-    body = "".join(
-        f'<text x="24" y="{116 + i * 32}">{escape(name or t["other"])}</text>'
-        f'<rect x="136" y="{104 + i * 32}" width="{max(2, share * 2):.1f}" height="14" rx="3" fill="{c["code"]}"/>'
-        f'<text x="416" y="{116 + i * 32}" text-anchor="end">{f"{share:.1f}%".replace(".", t["point"])}</text>'
-        for i, (name, share) in enumerate(shares)
-    )
-    return card(c, 440, 300, t["languages"], t["languages_note"], body)
-
-
-def streaks(counts):
-    """(dias com contribuição, maior sequência de dias seguidos)."""
-    longest = current = 0
-    for count in counts:
-        current = current + 1 if count else 0
-        longest = max(longest, current)
-    return sum(1 for count in counts if count), longest
-
-
-def pr_types(titles):
-    """Total de PRs em cada eixo de PR_TYPES; o que não segue o padrão fica de fora."""
-    found = Counter(
-        match[1].lower() for title in titles if (match := re.match(r"(\w+)(?:\([^)]*\))?!?:", title))
-    )
-    return [found[kind] for kind in PR_TYPES]
-
-
-def overview_svg(c, t, by_repo, days, commits, prs, titles):
-    """by_repo: lista de (repositório, commits + PRs), do maior para o menor."""
-    most = max((count for _, count in by_repo), default=1)
-    left = [f'<text x="24" y="122" font-weight="600">{t["by_repo"]}</text>']
-    for i, (name, count) in enumerate(by_repo[:4]):
-        y = 156 + i * 44
-        left.append(
-            f'<text x="24" y="{y}">{escape(name)}</text>'
-            f'<text x="390" y="{y}" text-anchor="end">{count}</text>'
-            f'<rect x="24" y="{y + 8}" width="{max(2, count / most * 366):.1f}" height="8" rx="3" '
-            f'fill="{c["code"]}"/>'
-        )
-    if len(by_repo) > 4:
-        left.append(f'<text x="24" y="336" fill="{c["muted"]}">{t["more_repos"].format(len(by_repo) - 4)}</text>')
-    active, longest = streaks(days)
-    share = round(percent(commits, commits + prs))
-    mix = f"{share}% / {100 - share}%" if commits + prs else "0% / 0%"
-    for i, (label, value) in enumerate(
-        zip(t["metrics"], [active, t["days"].format(longest), mix], strict=True)
-    ):
-        left.append(
-            f'<text x="24" y="{378 + i * 30}">{label}</text>'
-            f'<text x="390" y="{378 + i * 30}" text-anchor="end" font-weight="600">{value}</text>'
-        )
-
-    counts, cx, cy, radius = pr_types(titles), 648, 284, 100
-    top = max(max(counts), 1)
-
-    def point(i, r):
-        angle = math.radians(-90 + i * 360 / len(counts))
-        return cx + r * math.cos(angle), cy + r * math.sin(angle)
-
-    def polygon(radii, style):
-        points = " ".join("{:.1f},{:.1f}".format(*point(i, r)) for i, r in enumerate(radii))
-        return f'<polygon points="{points}" {style}/>'
-
-    grid = f'fill="none" stroke="{c["line"]}" stroke-width="1.5"'
-    right = [f'<text x="{cx}" y="122" text-anchor="middle" font-weight="600">{t["by_type"].format(len(titles))}</text>']
-    right += [polygon([radius * f] * len(counts), grid) for f in (0.5, 1)]
-    radii = [radius * count / top for count in counts]
-    right.append(
-        polygon(radii, f'fill="{c["code"]}" fill-opacity=".25" stroke="{c["code"]}" stroke-width="2.5"')
-    )
-    for i, (label, count) in enumerate(zip(t["types"], counts, strict=True)):
-        x, y = point(i, radius + 18)
-        anchor = "middle" if abs(x - cx) < 1 else "start" if x > cx else "end"
-        y += -18 if i == 0 else 4
-        dot_x, dot_y = point(i, radii[i])
-        right.append(
-            f'<circle cx="{dot_x:.1f}" cy="{dot_y:.1f}" r="5" fill="{c["code"]}" stroke="{c["bg"]}" stroke-width="2"/>'
-            f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}">{label}'
-            f'<tspan x="{x:.1f}" dy="21" font-weight="600">{percent(count, len(titles)):.0f}%</tspan></text>'
-        )
-    other = percent(len(titles) - sum(counts), len(titles))
-    right.append(
-        f'<text x="{cx}" y="438" text-anchor="middle" fill="{c["muted"]}">{t["other_types"].format(round(other))}</text>'
-    )
-    return card(c, 880, 460, t["overview"], t["overview_note"], "".join(left + right))
+    return card(c, 440, 264, t["stats"], t["stats_note"], rows)
 
 
 def activity_svg(c, t, weeks, total, merged):
@@ -573,10 +423,9 @@ def public_counts(entries):
 def main():
     data = fetch_github(os.environ["GITHUB_TOKEN"])
     user, merged, opened = data["user"], data["merged"], data["opened"]["issueCount"]
-    repos = {repo["name"]: repo for repo in user["repositories"]["nodes"]}
     adrs = [
         (repo, path, latest_adr(fetch(f"https://raw.githubusercontent.com/{USER}/{repo}/HEAD/{path}")))
-        for repo, (_, path) in PROJECTS.items()
+        for repo, path in PROJECTS.items()
         if path
     ]
     contributions = user["contributionsCollection"]
@@ -585,23 +434,11 @@ def main():
         (week["contributionDays"][0]["date"], sum(d["contributionCount"] for d in week["contributionDays"]))
         for week in calendar["weeks"]
     ]
-    days = [d["contributionCount"] for week in calendar["weeks"] for d in week["contributionDays"]]
     commits = public_counts(contributions["commits"])
     prs = public_counts(user["prs"]["byRepo"])
     by_repo = (commits + prs).most_common()
     total, count = calendar["totalContributions"], merged["issueCount"]
-    stars = sum(repo["stargazerCount"] for repo in repos.values())
-    stats = [stars, commits.total(), opened, count, len(by_repo)]
-    level, percentile = grade(
-        commits=commits.total(),
-        prs=opened,
-        issues=data["issues"]["issueCount"],
-        reviews=public_counts(user["prs"]["reviews"]).total(),
-        stars=stars,
-        followers=user["followers"]["totalCount"],
-    )
-    shares = language_shares(repos)
-    titles = [pr["title"] for pr in merged["nodes"]]
+    stats = [commits.total(), opened, count, len(by_repo)]
 
     # O Medium às vezes bloqueia servidores: nesse caso, a lista atual fica como está.
     try:
@@ -611,13 +448,13 @@ def main():
         print(f"::warning::Artigos do Medium não atualizados: {error}")
 
     # Monta tudo antes de gravar: se algo falhar, a página atual continua intacta.
-    outputs = {}
+    outputs = banner_outputs()
     for lang, t in TEXT.items():
         readme_path = ROOT / t["readme"]
         readme = readme_path.read_text(encoding="utf-8")
         sections = {
-            "repos": repos_table(repos, t),
-            "prs": merged_list(merged["nodes"][:5], t),
+            "repos": project_blocks(t),
+            "prs": merged_list(merged["nodes"][:3], t),
             "notas": notes_list(adrs),
         }
         if articles:
@@ -627,19 +464,36 @@ def main():
         outputs[readme_path] = readme
         for theme, c in THEMES.items():
             cards = {
-                "hero": hero_svg(c, t),
-                "stats": stats_svg(c, t, stats, level, percentile),
-                "languages": languages_svg(c, t, shares),
-                "overview": overview_svg(c, t, by_repo, days, commits.total(), prs.total(), titles),
+                "stats": stats_svg(c, t, stats),
                 "activity": activity_svg(c, t, weeks, total, count),
             }
             for name, svg in cards.items():
                 outputs[ROOT / f"assets/{name}-{lang}-{theme}.svg"] = svg
 
+    write_outputs(outputs)
+
+
+def banner_outputs():
+    return {
+        ROOT / f"assets/hero-{lang}{'-mobile' if mobile else ''}-{theme}.svg": hero_svg(c, t, mobile)
+        for lang, t in TEXT.items()
+        for theme, c in THEMES.items()
+        for mobile in (False, True)
+    }
+
+
+def write_outputs(outputs):
     (ROOT / "assets").mkdir(exist_ok=True)
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--banners-only", action="store_true",
+                        help="Regenerate banners locally without API access or a token.")
+    args = parser.parse_args()
+    if args.banners_only:
+        write_outputs(banner_outputs())
+    else:
+        main()

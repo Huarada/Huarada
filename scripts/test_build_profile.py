@@ -1,6 +1,10 @@
 """Rode com: python -m unittest discover -s scripts"""
 
 import unittest
+import shutil
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import build_profile as bp
@@ -49,45 +53,67 @@ class BuildProfileTest(unittest.TestCase):
             if isinstance(value, list):
                 self.assertEqual(len(value), len(pt[key]), key)
 
-    def test_streaks(self):
-        self.assertEqual(bp.streaks([1, 2, 0, 1, 1, 3, 0]), (5, 3))
-        self.assertEqual(bp.streaks([]), (0, 0))
-
-    def test_pr_types_read_conventional_prefixes(self):
-        titles = ["feat(x): a", "Fix: b", "fix!: c", "docs(y)!: d", "Update e", "ci: f"]
-        self.assertEqual(bp.pr_types(titles), [1, 2, 0, 0, 1])
-
     def test_private_repositories_are_never_counted(self):
         def entry(name, private):
             return {"repository": {"name": name, "isPrivate": private}, "contributions": {"totalCount": 3}}
 
         self.assertEqual(bp.public_counts([entry("a", False), entry("b", True)]), {"a": 3})
 
-    def test_grade_matches_github_readme_stats(self):
-        self.assertEqual(bp.grade(0, 0, 0, 0, 0, 0), ("C", 100))
-        self.assertEqual(bp.grade(250, 50, 25, 2, 50, 10), ("B+", 50))
-        self.assertEqual(bp.grade(10**5, 10**5, 10**5, 10**5, 10**6, 10**6)[0], "S")
-
-    def test_language_shares_group_the_rest(self):
-        def repo(*sizes):
-            return {"languages": {"edges": [{"size": s, "node": {"name": n}} for n, s in sizes]}}
-
-        repos = {name: repo() for name in bp.PROJECTS}
-        self.assertEqual(bp.language_shares(repos), [])
-        repos["FLAMSA"] = repo(("A", 50), ("B", 20), ("C", 10), ("D", 8), ("E", 7), ("F", 3), ("G", 2))
-        self.assertEqual(bp.language_shares(repos)[0], ("A", 50))
-        self.assertEqual(bp.language_shares(repos)[-1], (None, 5))
-
     def test_svgs_are_valid_xml_even_without_activity(self):
         for c in bp.THEMES.values():
             for t in bp.TEXT.values():
-                ET.fromstring(bp.hero_svg(c, t))
-                ET.fromstring(bp.stats_svg(c, t, [0] * 5, "C", 100))
-                ET.fromstring(bp.languages_svg(c, t, [("C & <C++>", 90), (None, 10)]))
-                ET.fromstring(bp.overview_svg(c, t, [], [], 0, 0, []))
-                ET.fromstring(bp.overview_svg(c, t, [("r", 2)], [1], 1, 1, ["feat: a"]))
+                for mobile in (False, True):
+                    svg = bp.hero_svg(c, t, mobile)
+                    ET.fromstring(svg)
+                    self.assertNotIn("<text", svg)
+                    self.assertIn("hero-desc", svg)
+                ET.fromstring(bp.stats_svg(c, t, [0] * 4))
                 for count in (0, 1, 250):
                     ET.fromstring(bp.activity_svg(c, t, [("2026-01-04", count)], count, 0))
+
+
+    def test_daily_update_preserves_editorial_content_and_builds_all_variants(self):
+        data = {
+            "user": {
+                "contributionsCollection": {
+                    "commits": [],
+                    "contributionCalendar": {
+                        "totalContributions": 0,
+                        "weeks": [{"contributionDays": [{"date": "2026-11-30", "contributionCount": 0}]}],
+                    },
+                },
+                "prs": {"byRepo": []},
+            },
+            "merged": {"issueCount": 0, "nodes": []},
+            "opened": {"issueCount": 0},
+        }
+        def fetch(url):
+            if "medium.com" in url:
+                raise OSError("offline feed")
+            return "## ADR-001 — A documented decision"
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(bp.ROOT / "scripts/banners", root / "scripts/banners")
+            original = {}
+            for t in bp.TEXT.values():
+                original[t["readme"]] = (bp.ROOT / t["readme"]).read_text(encoding="utf-8")
+                (root / t["readme"]).write_text(original[t["readme"]], encoding="utf-8")
+            with patch.object(bp, "ROOT", root), patch.object(bp, "fetch_github", return_value=data), patch.object(bp, "fetch", side_effect=fetch), patch.dict(bp.os.environ, {"GITHUB_TOKEN": "test"}):
+                bp.main()
+                for t in bp.TEXT.values():
+                    updated = (root / t["readme"]).read_text(encoding="utf-8")
+                    # Everything outside dynamic markers is editorial and must survive.
+                    strip = lambda s: bp.re.sub(r"<!-- (\w+):start -->.*?<!-- \1:end -->", "", s, flags=bp.re.S)
+                    self.assertEqual(strip(updated), strip(original[t["readme"]]))
+                    self.assertEqual(updated.count("### ProfessorVGC"), 1)
+                    self.assertNotIn("PLACEHOLDER", updated)
+                    self.assertIn("e98f6bcafec8", updated)  # Medium failure preserves the article.
+                for lang in bp.TEXT:
+                    for theme in bp.THEMES:
+                        for variant in ("hero", "hero-mobile", "stats", "activity"):
+                            name = f"hero-{lang}-mobile" if variant == "hero-mobile" else f"{variant}-{lang}"
+                            ET.parse(root / f"assets/{name}-{theme}.svg")
 
 
 if __name__ == "__main__":

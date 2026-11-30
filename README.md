@@ -1,125 +1,118 @@
-<p align="right"><a href="README.pt-BR.md"><img src="assets/switch-en.svg" width="110" alt="Current language: English. Click for Portuguese (mudar para português)."></a></p>
+<p align="right"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg"><img src="assets/hero-en-light.svg" width="100%" alt="Lucas Harada, back-end engineer working on AI integration. The banner cycles through four areas: generative AI, back-end, cloud and delivery, and integrations."></picture>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-en-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-en-dark.svg">
+  <img src="assets/hero-en-light.svg" width="100%" alt="Lucas Harada. Back-end engineering and AI integration. APIs, agents and cloud services, built around validation and measurable results.">
+</picture>
 
-Lucas Harada is a back-end engineer working on AI integration. He holds a degree in Electrical Engineering, with an emphasis on Electronics and Computer Systems, from the [Polytechnic School of the University of São Paulo (USP)](https://www.poli.usp.br/), and was a member of Turing USP, an AI and data science group.
+I'm a back-end engineer focused on AI integration. I build APIs, cloud services and agents with response validation. I hold a degree in Electrical Engineering from [Poli-USP](https://www.poli.usp.br/), with an emphasis on Electronics and Computer Systems, and was a member of Turing USP.
 
-## About me
+**[Portfolio](https://huarada.github.io/) · [LinkedIn](https://www.linkedin.com/in/eng-lucas-harada) · [Medium](https://medium.com/@lucasharada51)**
 
-- I build APIs, cloud services and AI agents that use LLMs with tool calling.
-- I'm always improving at **building AI into products and systems**.
-- I like problems where you can measure whether the solution worked.
-- I record technical decisions in [ADRs](#development-notes) and write [articles on Medium](#medium-articles).
-- Visit my [portfolio](https://huarada.github.io/) or its [Pokémon version](https://huarada.github.io/PortfolioPokemon/).
-
-## AI built into products
-
-In my projects, the LLM is one part of the product. Code prepares the data, the model interprets it and, when the project calls for it, a validator checks the answer before it is shown. Click a skill to see where I used it.
-
-<details>
-<summary><b>Agents and LLM orchestration</b></summary>
-
-I use Google ADK, LangChain, OpenAI and Gemini in [ProfessorVGC](https://github.com/Huarada/professor-VGC), where both the orchestration and the model provider can be swapped.
-</details>
-
-<details>
-<summary><b>RAG and answers with sources</b></summary>
-
-The [FLAMSA](https://github.com/Huarada/FLAMSA) copilot searches 2,390 passages from scientific documents. Every claim must cite a source, and claims that fail validation are not shown.
-</details>
-
-<details>
-<summary><b>Real-time voice agents</b></summary>
-
-[Vocal Stress Co-Pilot](https://github.com/Huarada/vocal-stress-copilot) uses AssemblyAI, WebSockets and tool calling. The interviewing agent cannot see the scores, and a second agent explains them to the reviewer.
-</details>
-
-<details>
-<summary><b>Evaluating answers</b></summary>
-
-I tested ProfessorVGC on 40 real matches. Claim accuracy rose from 52% to 61% (p = 0.013, Fisher's exact test), and claims about moves that never happened fell from 87 to 11.
-</details>
-
-## Back-end, cloud and integrations
-
-I work mainly with Python, and also with Java and SQL. At Casa dos Ventos, I was a software engineering intern (Nov 2024 to Dec 2025) and a technology analyst (Jan to Oct 2026).
-
-<details>
-<summary><b>APIs and architecture</b></summary>
-
-I use FastAPI, Pydantic, Clean Architecture and pytest. In [ProfessorVGC](https://github.com/Huarada/professor-VGC), the Python back end communicates with a Node.js calculator.
-</details>
-
-<details>
-<summary><b>Cloud and asynchronous processing</b></summary>
-
-ProfessorVGC uses Cloud Run, Cloud Tasks, Firestore and Docker. At Casa dos Ventos, I built a Cloud Run service that connects the CRM to a PDF generator. Preparing a proposal used to take 30 minutes and now takes 5 seconds.
-</details>
-
-<details>
-<summary><b>Salesforce, SAP and WhatsApp</b></summary>
-
-- I built Apex and SOQL back ends to automate sales processes in Salesforce.
-- I connected a chatbot to the SAP API to send invoices as PDFs.
-- I connected WhatsApp to Salesforce in an event flow that captured more than 300 qualified leads at a single event.
-</details>
-
-<details>
-<summary><b>Data extraction and validation</b></summary>
-
-[FinStatement](https://github.com/Huarada/finstatement) reads earnings PDFs from companies listed on B3, Brazil's stock exchange. It validates the numbers and limits the LLM's analysis to the extracted data. Analyzing each report went from 3 hours to 30 seconds.
-</details>
-
-## Tech stack
-
-I work with:<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack-main-dark.svg"><img src="assets/icons/stack-main-light.svg"  alt="Python, Java, FastAPI, Node.js, TensorFlow, Google Cloud, AWS, Docker, GitHub Actions and Git"></picture>
-
-I also use:<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stack-also-dark.svg"><img src="assets/icons/stack-also-light.svg"  alt="React, TypeScript, C and C++"></picture>
-
-## Tools and platforms
-
-<p>
-<img src="assets/icons/badge-langchain.svg" alt="LangChain">
-<img src="assets/icons/badge-langgraph.svg" alt="LangGraph">
-<img src="assets/icons/badge-google-adk.svg" alt="Google ADK">
-<img src="assets/icons/badge-openai.svg" alt="OpenAI">
-<img src="assets/icons/badge-gemini.svg" alt="Gemini">
-<img src="assets/icons/badge-assemblyai.svg" alt="AssemblyAI">
-<img src="assets/icons/badge-pydantic.svg" alt="Pydantic">
-<img src="assets/icons/badge-pytest.svg" alt="pytest">
-<img src="assets/icons/badge-streamlit.svg" alt="Streamlit">
-<img src="assets/icons/badge-salesforce.svg" alt="Salesforce">
-</p>
-
-## Repository highlights
-
-You can also try [ProfessorVGC](https://professorvgc-343221942380.us-central1.run.app/) and [FLAMSA](https://www.flamsa.earth), built for NASA Space Apps 2026.
+## Featured projects
 
 <!-- repos:start -->
-| Project | Milestone | Stars | Merged PRs | Last push | CI |
-|---|---|--:|--:|---|---|
-| [professor-VGC](https://github.com/Huarada/professor-VGC) | No range excluded the true value: 7,920 of 7,920 in simulated series | 0 | 92 | Nov 28, 2026 | [![CI: professor-VGC](https://github.com/Huarada/professor-VGC/actions/workflows/ci.yml/badge.svg)](https://github.com/Huarada/professor-VGC/actions/workflows/ci.yml) |
-| [FLAMSA](https://github.com/Huarada/FLAMSA) | 1,615 curated records from 15 NASA investigations | 0 | 0 | Nov 15, 2026 | No CI |
-| [vocal-stress-copilot](https://github.com/Huarada/vocal-stress-copilot) | Voice agent submitted to the AssemblyAI hackathon | 1 | 0 | Sep 26, 2026 | [![CI: vocal-stress-copilot](https://github.com/Huarada/vocal-stress-copilot/actions/workflows/tests.yml/badge.svg)](https://github.com/Huarada/vocal-stress-copilot/actions/workflows/tests.yml) |
-| [finstatement](https://github.com/Huarada/finstatement) | From 3 hours to 30 seconds per investor relations report | 8 | 0 | Apr 3, 2026 | No CI |
+### ProfessorVGC · Evidence-based battle analysis
+
+Reconstructs Pokémon VGC replays, calculates damage and constrains hidden stat investment before an LLM explains the evidence.
+
+**Evidence:** Historical explanation benchmark: claim accuracy rose from **52% to 61% over 40 matches**. This evaluates archived explanations, not current spread inference. [Method and context](https://github.com/Huarada/professor-VGC/blob/HEAD/docs/validation-evidence.md)
+
+<sub>Python · FastAPI · Node.js · Google ADK · Cloud Run</sub>
+
+[Code](https://github.com/Huarada/professor-VGC) · [Documentation](https://github.com/Huarada/professor-VGC/blob/HEAD/docs/bo3-inference/README.md) · [Try the app](https://professorvgc-343221942380.us-central1.run.app/)
+
+### FLAMSA · Scientific data and source-grounded answers
+
+Explores NASA combustion investigations with deterministic ranking, document retrieval and citation validation. Built for NASA Space Apps 2026.
+
+**Evidence:** **1,615 curated records from 15 investigations**, plus 2,390 searchable passages from 20 scientific documents. [Method and context](https://github.com/Huarada/FLAMSA/blob/HEAD/README.md#4-nasa-data-and-how-we-use-it)
+
+<sub>Python · LangChain · LangGraph · RAG · Data validation</sub>
+
+[Code](https://github.com/Huarada/FLAMSA) · [Documentation](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/specs/ai-orchestration-contracts.md) · [Try the app](https://www.flamsa.earth)
+
+### Vocal Stress Co-Pilot · Real-time voice agents
+
+Connects transcription, acoustic signals and two agents: the interviewer cannot access scores; a separate analyst explains evidence to a human reviewer.
+
+**Evidence:** **Two agents with separate access to evidence**, implemented for the AssemblyAI hackathon. Voice signals describe arousal, not whether someone is telling the truth. [Method and context](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-002)
+
+<sub>Python · AssemblyAI · WebSockets · Tool calling</sub>
+
+[Code](https://github.com/Huarada/vocal-stress-copilot) · [Documentation](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ARCHITECTURE.md)
+
+### FinStatement · Financial reports into structured data
+
+Extracts financial statements from text-based PDFs, calculates metrics and exports spreadsheets, with optional LLM analysis grounded in the extracted numbers.
+
+**Evidence:** The documented flow extracts data in **about 2 seconds**, with optional AI analysis adding **20–30 seconds**. [Method and context](https://github.com/Huarada/finstatement/blob/HEAD/README.md#como-usar)
+
+<sub>Python · PDF extraction · REST APIs · LLM integration</sub>
+
+[Code](https://github.com/Huarada/finstatement) · [Documentation](https://github.com/Huarada/finstatement/blob/HEAD/README.md)
 <!-- repos:end -->
 
-On GitHub, I have also earned the Pull Shark, Pair Extraordinaire and Quickdraw [achievements](https://github.com/Huarada?tab=achievements).
+## Experience and results
 
-## GitHub stats
+**Casa dos Ventos** — Technology analyst · Jan–Oct 2026<br>
+Software engineering intern · Nov 2024–Dec 2025
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-en-dark.svg"><img src="assets/stats-en-light.svg" width="410" alt="Public GitHub stats: stars, commits, PRs opened and merged, active repositories, and a grade from the GitHub Readme Stats formula."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-en-dark.svg"><img src="assets/languages-en-light.svg" width="410" alt="Most used languages in the four featured projects, by code size."></picture>
+- **From 30 minutes to 5 seconds:** built a Cloud Run service connecting the CRM to a PDF generator for commercial proposals.
+- **Over 300 qualified leads at one event:** connected WhatsApp and Salesforce in a lead capture workflow.
+- **Integrations and automation:** developed Apex and SOQL back ends and connected a chatbot to the SAP API to deliver invoice PDFs.
 
-## Activity overview
+These figures describe the results I observed in those workflows.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/overview-en-dark.svg"><img src="assets/overview-en-light.svg" width="100%" alt="Commits and PRs by repository, active days, longest streak, the split between commits and PRs, and a radar chart of the latest merged PRs by type."></picture>
+## Core stack
 
-## Activity and pull requests
+- **Back-end:** Python, FastAPI, Pydantic, Java, SQL and Node.js.
+- **Applied AI:** Google ADK, LangChain, LangGraph, OpenAI, Gemini, RAG and AssemblyAI.
+- **Cloud and quality:** Google Cloud, Cloud Run, Cloud Tasks, Firestore, AWS, Docker, GitHub Actions and pytest.
+- **Integrations:** Salesforce, Apex, SOQL, SAP, REST APIs and WebSockets.
+- **Interfaces and experimentation:** React, TypeScript, Streamlit and TensorFlow.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-en-dark.svg"><img src="assets/activity-en-light.svg" width="100%" alt="Contributions per week over the last 12 months, with the total and the number of public pull requests merged."></picture>
+## Education and certifications
+
+- Electrical Engineering — [Polytechnic School, University of São Paulo](https://www.poli.usp.br/).
+- [Google Cloud Associate Cloud Engineer](https://www.credly.com/badges/2ea0ff0a-ae56-4534-abdd-8770d6334add).
+- Salesforce Certified Agentforce Specialist.
+- [CS50x — Harvard](https://drive.google.com/file/d/1hzwB-6B2PukLjwIu-f4EKWo2dIxhA9f1/view).
+
+<details>
+<summary>Academic awards</summary>
+
+- Bronze medal, TalTech Physics Cup 2019.
+- Silver medal, Brazilian Physics Olympiad (2016, 2017 and 2019).
+
+</details>
+
+## Writing and engineering decisions
+
+I document decisions, alternatives and limitations alongside the code. Selected reading:
+
+- **ProfessorVGC:** [architecture and the boundary between calculation and explanation](https://github.com/Huarada/professor-VGC/blob/HEAD/docs/architecture.md).
+- **FLAMSA:** [orchestration contracts and answer validation](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/specs/ai-orchestration-contracts.md).
+- **Vocal Stress Co-Pilot:** [ADR 002 — two agents, with the interviewer blind to scores](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-002).
+
+### On Medium
+
+<!-- artigos:start -->
+- [How Fixing One Bug Made Me Question My Entire Architecture — Building an AI Agent for Pokémon VGC](https://medium.com/@lucasharada51/how-fixing-one-bug-made-me-question-my-entire-architecture-building-an-ai-agent-for-pok%C3%A9mon-vgc-e98f6bcafec8)
+<!-- artigos:end -->
+
+## Engineering activity
+
+<details>
+<summary>Public stats, latest PRs and ADRs</summary>
+
+These counts show public activity. The projects above provide context and evidence of the work.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-en-dark.svg"><img src="assets/stats-en-light.svg" width="440" alt="Public activity counts: commits, PRs opened and merged, and active repositories."></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-en-dark.svg"><img src="assets/activity-en-light.svg" width="100%" alt="Public contributions per week over the last 12 months."></picture>
 
 ### Latest merged PRs
 
@@ -127,13 +120,9 @@ On GitHub, I have also earned the Pull Shark, Pair Extraordinaire and Quickdraw 
 - [test(bo1): pass/fail checkup of the six coaching fixes on every downloaded game](https://github.com/Huarada/professor-VGC/pull/113)<br><sub>Huarada/professor-VGC, merged on Nov 28, 2026</sub>
 - [feat(testbench): pick fresh public replays from any folder (--fresh-dir)](https://github.com/Huarada/professor-VGC/pull/112)<br><sub>Huarada/professor-VGC, merged on Nov 27, 2026</sub>
 - [fix(bo1): keep the turning-point section out of answers whose question does not ask for it](https://github.com/Huarada/professor-VGC/pull/111)<br><sub>Huarada/professor-VGC, merged on Nov 27, 2026</sub>
-- [fix(bo1): check advice against the engine and apply the human review to unreviewed games](https://github.com/Huarada/professor-VGC/pull/110)<br><sub>Huarada/professor-VGC, merged on Nov 27, 2026</sub>
-- [fix(bo1): suggest a switch only when the switch-in keeps more than half its HP against either opponent](https://github.com/Huarada/professor-VGC/pull/109)<br><sub>Huarada/professor-VGC, merged on Nov 27, 2026</sub>
 <!-- prs:end -->
 
-## Development notes
-
-These are the latest ADRs (Architecture Decision Records) from each project:
+### Latest ADRs
 
 <!-- notas:start -->
 - **professor-VGC**, ADR 088: [A pass/fail checkup of the six BO1 coaching fixes over every downloaded game](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-088---a-passfail-checkup-of-the-six-bo1-coaching-fixes-over-every-downloaded-game)
@@ -141,28 +130,12 @@ These are the latest ADRs (Architecture Decision Records) from each project:
 - **vocal-stress-copilot**, ADR 053: [Pin dependency versions and add a GitHub Actions CI workflow](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-053--pin-dependency-versions-and-add-a-github-actions-ci-workflow)
 <!-- notas:end -->
 
-## Medium articles
+</details>
 
-<!-- artigos:start -->
-- [How Fixing One Bug Made Me Question My Entire Architecture — Building an AI Agent for Pokémon VGC](https://medium.com/@lucasharada51/how-fixing-one-bug-made-me-question-my-entire-architecture-building-an-ai-agent-for-pok%C3%A9mon-vgc-e98f6bcafec8)
-<!-- artigos:end -->
+## Contact and other links
 
-## Certifications and awards
-
-- [Google Cloud Associate Cloud Engineer](https://www.credly.com/badges/2ea0ff0a-ae56-4534-abdd-8770d6334add)
-- Salesforce Certified Agentforce Specialist
-- [CS50x, from Harvard](https://drive.google.com/file/d/1hzwB-6B2PukLjwIu-f4EKWo2dIxhA9f1/view)
-- Bronze medal, TalTech Physics Cup 2019
-- Silver medal, Brazilian Physics Olympiad (2016, 2017 and 2019)
-
-## Find me online
-
-<a href="https://huarada.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/portfolio-dark.svg"><img src="assets/icons/portfolio-light.svg" height="36" alt="Portfolio"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eng-lucas-harada"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/linkedin-dark.svg"><img src="assets/icons/linkedin-light.svg" height="36" alt="LinkedIn"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://medium.com/@lucasharada51"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/medium-dark.svg"><img src="assets/icons/medium-light.svg" height="36" alt="Medium"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://www.kaggle.com/huarada"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kaggle-dark.svg"><img src="assets/icons/kaggle-light.svg" height="36" alt="Kaggle"></picture></a>&nbsp;&nbsp;&nbsp;
-<a href="https://stackoverflow.com/users/23512309/huarada"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/stackoverflow-dark.svg"><img src="assets/icons/stackoverflow-light.svg" height="36" alt="Stack Overflow"></picture></a>
+[LinkedIn](https://www.linkedin.com/in/eng-lucas-harada) · [Portfolio](https://huarada.github.io/) · [Pokémon portfolio](https://huarada.github.io/PortfolioPokemon/) · [Kaggle](https://www.kaggle.com/huarada) · [Stack Overflow](https://stackoverflow.com/users/23512309/huarada)
 
 ---
 
-<sub>Repository data, stats, PRs, ADRs, articles and charts are checked daily by [a Python script](scripts/build_profile.py) running on [GitHub Actions](.github/workflows/update-profile.yml). Icons: [Skill Icons](https://github.com/tandpfun/skill-icons), [Simple Icons](https://simpleicons.org/), [Material Design Icons](https://pictogrammers.com/library/mdi/), [Font Awesome](https://fontawesome.com/) (CC BY 4.0) and [Shields.io](https://shields.io/).</sub>
+<sub>PRs, ADRs, articles and stats are checked daily by [Python](scripts/build_profile.py) on [GitHub Actions](.github/workflows/update-profile.yml). Banner: [editable Figma design](https://www.figma.com/design/fNTg8CP0mbK506Impq0FOV), using Barlow Semi Condensed (OFL). [Maintenance notes](docs/profile-design.md).</sub>
