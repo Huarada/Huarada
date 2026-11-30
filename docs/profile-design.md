@@ -32,6 +32,13 @@ text; its supporting sentence follows the desktop Portuguese wording.
 4. One text-based stack section, then education and certifications.
 5. Selected engineering documents and writing.
 6. Collapsed activity counts, weekly chart, latest PRs and latest ADRs.
+7. Visible PR-topic radar at the very end, with links to explore each topic.
+
+The radar classifies up to 100 public merged PRs by Conventional Commit title
+prefix (feat, fix, test, refactor, docs). The sample follows the API search order,
+most recently created first. Unknown prefixes remain in the denominator and are
+reported as Other. Every axis uses the same percentage scale, shown on the grid.
+The daily workflow refreshes this chart in both languages and themes.
 
 Project measurements link to their documentation. ProfessorVGC's 40-match
 comparison is explicitly historical and measures explanations. FinStatement

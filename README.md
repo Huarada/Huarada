@@ -139,3 +139,11 @@ These counts show public activity. The projects above provide context and eviden
 ---
 
 <sub>PRs, ADRs, articles and stats are checked daily by [Python](scripts/build_profile.py) on [GitHub Actions](.github/workflows/update-profile.yml). Banner: [editable Figma design](https://www.figma.com/design/fNTg8CP0mbK506Impq0FOV), using Barlow Semi Condensed (OFL). [Maintenance notes](docs/profile-design.md).</sub>
+
+## What I ship
+
+<a href="https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-focus-en-dark.svg"><img src="assets/pr-focus-en-light.svg" width="440" alt="Radar of merged pull requests by topic: features, fixes, tests, refactoring and documentation."></picture></a>
+
+Explore the merged PRs by topic:
+
+[Features](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+feat+in%3Atitle&type=pullrequests) ? [Fixes](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+fix+in%3Atitle&type=pullrequests) ? [Tests](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+test+in%3Atitle&type=pullrequests) ? [Refactoring](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+refactor+in%3Atitle&type=pullrequests) ? [Docs](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+docs+in%3Atitle&type=pullrequests)

@@ -139,3 +139,11 @@ Estas contagens mostram atividade pública. Os projetos acima trazem o contexto 
 ---
 
 <sub>PRs, ADRs, artigos e estatísticas são verificados diariamente por [Python](scripts/build_profile.py) no [GitHub Actions](.github/workflows/update-profile.yml). Banner: [design editável no Figma](https://www.figma.com/design/fNTg8CP0mbK506Impq0FOV), com fonte Barlow Semi Condensed (OFL). [Notas de manutenção](docs/profile-design.md).</sub>
+
+## O que entrego nas PRs
+
+<a href="https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pr-focus-pt-dark.svg"><img src="assets/pr-focus-pt-light.svg" width="440" alt="Radar dos assuntos das pull requests mescladas: features, corre??es, testes, refatora??o e documenta??o."></picture></a>
+
+Explore as PRs mescladas por assunto:
+
+[Features](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+feat+in%3Atitle&type=pullrequests) ? [Corre??es](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+fix+in%3Atitle&type=pullrequests) ? [Testes](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+test+in%3Atitle&type=pullrequests) ? [Refatora??o](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+refactor+in%3Atitle&type=pullrequests) ? [Docs](https://github.com/search?q=author%3AHuarada+is%3Apr+is%3Amerged+is%3Apublic+docs+in%3Atitle&type=pullrequests)

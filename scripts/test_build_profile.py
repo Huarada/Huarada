@@ -59,6 +59,15 @@ class BuildProfileTest(unittest.TestCase):
 
         self.assertEqual(bp.public_counts([entry("a", False), entry("b", True)]), {"a": 3})
 
+    def test_pr_topics_keep_unknown_titles_in_the_denominator(self):
+        titles = ["feat(api): new", "FIX!: bug", "test: check", "refactor(core)!: simplify", "docs: guide", "ci: build", "Update README"]
+        self.assertEqual(bp.pr_types(titles), [1, 1, 1, 1, 1])
+        svg = bp.pr_focus_svg(bp.THEMES["dark"], bp.TEXT["en"], titles)
+        root = ET.fromstring(svg)
+        self.assertIn("Other: 29%", svg)
+        self.assertIn("Sample of 7", svg)
+        self.assertIn("Features: 1 (14.3%)", root.find("{http://www.w3.org/2000/svg}desc").text)
+
     def test_svgs_are_valid_xml_even_without_activity(self):
         for c in bp.THEMES.values():
             for t in bp.TEXT.values():
@@ -68,6 +77,8 @@ class BuildProfileTest(unittest.TestCase):
                     self.assertNotIn("<text", svg)
                     self.assertIn("hero-desc", svg)
                 ET.fromstring(bp.stats_svg(c, t, [0] * 4))
+                ET.fromstring(bp.pr_focus_svg(c, t, []))
+                ET.fromstring(bp.pr_focus_svg(c, t, ["feat: a", "fix: b", "ci: c"]))
                 for count in (0, 1, 250):
                     ET.fromstring(bp.activity_svg(c, t, [("2026-01-04", count)], count, 0))
 
@@ -111,7 +122,7 @@ class BuildProfileTest(unittest.TestCase):
                     self.assertIn("e98f6bcafec8", updated)  # Medium failure preserves the article.
                 for lang in bp.TEXT:
                     for theme in bp.THEMES:
-                        for variant in ("hero", "hero-mobile", "stats", "activity"):
+                        for variant in ("hero", "hero-mobile", "stats", "activity", "pr-focus"):
                             name = f"hero-{lang}-mobile" if variant == "hero-mobile" else f"{variant}-{lang}"
                             ET.parse(root / f"assets/{name}-{theme}.svg")
 

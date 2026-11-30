@@ -5,6 +5,7 @@ Uso: GITHUB_TOKEN=... python scripts/build_profile.py\nBanners locais: python sc
 
 import argparse
 import json
+import math
 import os
 import re
 import urllib.request
@@ -17,6 +18,7 @@ from pathlib import Path
 USER = "Huarada"
 ROOT = Path(__file__).resolve().parent.parent
 BRT = timezone(timedelta(hours=-3))
+PR_TYPES = ("feat", "fix", "test", "refactor", "docs")
 
 # Projetos com registro de decisões técnicas.
 PROJECTS = {
@@ -50,6 +52,11 @@ TEXT = {
         "total": "{} contributions in 12 months",
         "merged_total": "{} public PRs merged since the account was created",
         "weekly": "Contributions per week",
+        "pr_focus": "What I ship",
+        "pr_sample": "Sample of {} public merged PRs",
+        "pr_labels": ["Features", "Fixes", "Tests", "Refactoring", "Docs"],
+        "pr_other": "Other: {}% · Classified by title prefix",
+        "pr_empty": "No merged PRs in this sample",
         "stats": "Public activity",
         "stats_note": "Activity counts, not a skill assessment",
         "stats_rows": [
@@ -131,6 +138,11 @@ TEXT = {
         "total": "{} contribuições em 12 meses",
         "merged_total": "{} PRs públicas mescladas desde o início da conta",
         "weekly": "Contribuições por semana",
+        "pr_focus": "O que entrego nas PRs",
+        "pr_sample": "Amostra de {} PRs públicas mescladas",
+        "pr_labels": ["Features", "Correções", "Testes", "Refatoração", "Docs"],
+        "pr_other": "Outros: {}% · Classificação pelo título",
+        "pr_empty": "Nenhuma PR mesclada nesta amostra",
         "stats": "Atividade pública",
         "stats_note": "Contagens de atividade, sem nota de habilidade",
         "stats_rows": [
@@ -381,6 +393,82 @@ def stats_svg(c, t, values):
     return card(c, 440, 264, t["stats"], t["stats_note"], rows)
 
 
+def pr_types(titles):
+    """Categorias reconhecidas; prefixos restantes entram em Outros."""
+    found = Counter(
+        match[1].lower()
+        for title in titles
+        if (match := re.match(r"(\w+)(?:\([^)]*\))?!?:", title))
+    )
+    return [found[kind] for kind in PR_TYPES]
+
+
+def pr_focus_svg(c, t, titles):
+    counts = pr_types(titles)
+    shares = [percent(count, len(titles)) for count in counts]
+    scale = max(25, math.ceil(max(shares, default=0) / 25) * 25)
+    cx, cy, radius = 220, 250, 112
+
+    def point(i, distance):
+        angle = math.radians(-90 + i * 360 / len(PR_TYPES))
+        return cx + distance * math.cos(angle), cy + distance * math.sin(angle)
+
+    def polygon(distances, style):
+        points = " ".join("{:.1f},{:.1f}".format(*point(i, r)) for i, r in enumerate(distances))
+        return f'<polygon points="{points}" {style}/>'
+
+    parts = []
+    for fraction in (0.25, 0.5, 0.75, 1):
+        parts.append(polygon(
+            [radius * fraction] * len(PR_TYPES),
+            f'fill="none" stroke="{c["line"]}" stroke-width="1"',
+        ))
+    for i in range(len(PR_TYPES)):
+        x, y = point(i, radius)
+        parts.append(f'<path d="M{cx} {cy}L{x:.1f} {y:.1f}" stroke="{c["line"]}"/>')
+    for fraction in (0.5, 1):
+        parts.append(
+            f'<text x="{cx + 7}" y="{cy - radius * fraction + 5}" '
+            f'font-size="12" fill="{c["muted"]}">{scale * fraction:g}%</text>'
+        )
+    if titles:
+        parts.append(polygon(
+            [radius * share / scale for share in shares],
+            f'fill="{c["code"]}" fill-opacity=".22" stroke="{c["code"]}" stroke-width="2.5"',
+        ))
+        for i, share in enumerate(shares):
+            x, y = point(i, radius * share / scale)
+            parts.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{c["code"]}" '
+                f'stroke="{c["bg"]}" stroke-width="2"/>'
+            )
+    else:
+        parts.append(
+            f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-size="15">'
+            f'{t["pr_empty"]}</text>'
+        )
+    positions = [(220, 105), (365, 201), (320, 380), (120, 380), (75, 201)]
+    for label, share, (x, y) in zip(t["pr_labels"], shares, positions, strict=True):
+        parts.append(
+            f'<text x="{x}" y="{y}" text-anchor="middle" font-size="17">{label}'
+            f'<tspan x="{x}" dy="23" font-weight="600">{share:.0f}%</tspan></text>'
+        )
+    other = percent(len(titles) - sum(counts), len(titles))
+    parts.append(
+        f'<text x="{cx}" y="446" text-anchor="middle" font-size="14" fill="{c["muted"]}">'
+        f'{t["pr_other"].format(round(other))}</text>'
+    )
+    svg = card(c, 440, 472, t["pr_focus"], t["pr_sample"].format(len(titles)), "".join(parts))
+    description = "; ".join(
+        f"{label}: {count} ({share:.1f}%)"
+        for label, count, share in zip(t["pr_labels"], counts, shares, strict=True)
+    )
+    description += f"; {t['pr_other'].format(round(other))}"
+    return svg.replace('aria-labelledby="t"', 'aria-labelledby="t d"').replace(
+        "</title>", f'</title><desc id="d">{escape(description)}</desc>', 1
+    )
+
+
 def activity_svg(c, t, weeks, total, merged):
     """weeks: lista de (data do primeiro dia, contribuições na semana)."""
     left, base, height, step = 62, 296, 150, 15
@@ -466,6 +554,7 @@ def main():
             cards = {
                 "stats": stats_svg(c, t, stats),
                 "activity": activity_svg(c, t, weeks, total, count),
+                "pr-focus": pr_focus_svg(c, t, [pr["title"] for pr in merged["nodes"]]),
             }
             for name, svg in cards.items():
                 outputs[ROOT / f"assets/{name}-{lang}-{theme}.svg"] = svg
