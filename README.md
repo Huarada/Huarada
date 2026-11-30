@@ -117,15 +117,15 @@ These counts show public activity. The projects above provide context and eviden
 ### Latest merged PRs
 
 <!-- prs:start -->
-- [fix(testbench): replace Pokemon nicknames before analysis and in the stored reports](https://github.com/Huarada/professor-VGC/pull/117)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
-- [test(bo1): cover the coaching fixes and checkup rules that had no failing test](https://github.com/Huarada/professor-VGC/pull/116)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
-- [fix(bo1): read mirror advice by player and catch Protect advice placed before the Pokemon](https://github.com/Huarada/professor-VGC/pull/115)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
+- [feat(reference): freeze a BO1/BO3 reference set with an independent answer key and labelled claims](https://github.com/Huarada/professor-VGC/pull/125)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
+- [test(bo3): anonymize the series fixtures and every reference to their players](https://github.com/Huarada/professor-VGC/pull/124)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
+- [fix(mirror): identify matchups and speed order by player and species](https://github.com/Huarada/professor-VGC/pull/123)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
 <!-- prs:end -->
 
 ### Latest ADRs
 
 <!-- notas:start -->
-- **professor-VGC**, ADR 089: [Register of the BO1 coaching bugs, fixes and improvements (six review points)](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-089--register-of-the-bo1-coaching-bugs-fixes-and-improvements-six-review-points)
+- **professor-VGC**, ADR 094: [A frozen reference set with an independent answer key and labelled claims](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-094--a-frozen-reference-set-with-an-independent-answer-key-and-labelled-claims)
 - **FLAMSA**, ADR 0190: [Publish and verify finite research attention pulses](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/ADR.md#adr-0190---publish-and-verify-finite-research-attention-pulses)
 - **vocal-stress-copilot**, ADR 053: [Pin dependency versions and add a GitHub Actions CI workflow](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-053--pin-dependency-versions-and-add-a-github-actions-ci-workflow)
 <!-- notas:end -->
