@@ -117,9 +117,9 @@ These counts show public activity. The projects above provide context and eviden
 ### Latest merged PRs
 
 <!-- prs:start -->
-- [docs: register the BO1 coaching bugs and bring the project docs up to date](https://github.com/Huarada/professor-VGC/pull/114)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
-- [test(bo1): pass/fail checkup of the six coaching fixes on every downloaded game](https://github.com/Huarada/professor-VGC/pull/113)<br><sub>Huarada/professor-VGC, merged on Nov 28, 2026</sub>
-- [feat(testbench): pick fresh public replays from any folder (--fresh-dir)](https://github.com/Huarada/professor-VGC/pull/112)<br><sub>Huarada/professor-VGC, merged on Nov 27, 2026</sub>
+- [fix(testbench): replace Pokemon nicknames before analysis and in the stored reports](https://github.com/Huarada/professor-VGC/pull/117)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
+- [test(bo1): cover the coaching fixes and checkup rules that had no failing test](https://github.com/Huarada/professor-VGC/pull/116)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
+- [fix(bo1): read mirror advice by player and catch Protect advice placed before the Pokemon](https://github.com/Huarada/professor-VGC/pull/115)<br><sub>Huarada/professor-VGC, merged on Nov 30, 2026</sub>
 <!-- prs:end -->
 
 ### Latest ADRs
