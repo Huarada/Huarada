@@ -117,15 +117,15 @@ Estas contagens mostram atividade pública. Os projetos acima trazem o contexto 
 ### Últimas PRs mescladas
 
 <!-- prs:start -->
-- [feat(reference): freeze a BO1/BO3 reference set with an independent answer key and labelled claims](https://github.com/Huarada/professor-VGC/pull/125)<br><sub>Huarada/professor-VGC, mesclada em 30/11/2026</sub>
-- [test(bo3): anonymize the series fixtures and every reference to their players](https://github.com/Huarada/professor-VGC/pull/124)<br><sub>Huarada/professor-VGC, mesclada em 30/11/2026</sub>
-- [fix(mirror): identify matchups and speed order by player and species](https://github.com/Huarada/professor-VGC/pull/123)<br><sub>Huarada/professor-VGC, mesclada em 30/11/2026</sub>
+- [feat(bo3): write the series summary by code (ADR-114)](https://github.com/Huarada/professor-VGC/pull/147)<br><sub>Huarada/professor-VGC, mesclada em 02/12/2026</sub>
+- [fix(coaching): keep the model's order when the chosen facts exceed the limit (ADR-113)](https://github.com/Huarada/professor-VGC/pull/146)<br><sub>Huarada/professor-VGC, mesclada em 02/12/2026</sub>
+- [feat(bo3): write each game of a series by code (ADR-112)](https://github.com/Huarada/professor-VGC/pull/145)<br><sub>Huarada/professor-VGC, mesclada em 02/12/2026</sub>
 <!-- prs:end -->
 
 ### ADRs mais recentes
 
 <!-- notas:start -->
-- **professor-VGC**, ADR 094: [A frozen reference set with an independent answer key and labelled claims](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-094--a-frozen-reference-set-with-an-independent-answer-key-and-labelled-claims)
+- **professor-VGC**, ADR 114: [The BO3 series summary is written by code](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-114--the-bo3-series-summary-is-written-by-code)
 - **FLAMSA**, ADR 0190: [Publish and verify finite research attention pulses](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/ADR.md#adr-0190---publish-and-verify-finite-research-attention-pulses)
 - **vocal-stress-copilot**, ADR 053: [Pin dependency versions and add a GitHub Actions CI workflow](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-053--pin-dependency-versions-and-add-a-github-actions-ci-workflow)
 <!-- notas:end -->
