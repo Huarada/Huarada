@@ -117,15 +117,15 @@ These counts show public activity. The projects above provide context and eviden
 ### Latest merged PRs
 
 <!-- prs:start -->
-- [feat(lookup): code-written answer to "which Pokemon should I replace?" with Smogon quotes (ADR-133)](https://github.com/Huarada/professor-VGC/pull/165)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
-- [fix(review): key-play reasons say how sure a knockout was and what it changed; team questions leave the review (ADR-132)](https://github.com/Huarada/professor-VGC/pull/164)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
-- [feat(web): React is the product; show warnings and bound evidence there (ADR-131)](https://github.com/Huarada/professor-VGC/pull/163)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
+- [feat(review): link each player-review case to its replay on the private rating page (ADR-139)](https://github.com/Huarada/professor-VGC/pull/172)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
+- [test(review): a blind review of coaching answers by experienced players (ADR-139)](https://github.com/Huarada/professor-VGC/pull/171)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
+- [feat(lookup): team-change answer shows status moves and the rest of the opposing team (ADR-138)](https://github.com/Huarada/professor-VGC/pull/170)<br><sub>Huarada/professor-VGC, merged on Dec 3, 2026</sub>
 <!-- prs:end -->
 
 ### Latest ADRs
 
 <!-- notas:start -->
-- **professor-VGC**, ADR 133: [A code-written answer to "which Pokemon should I replace?", with Smogon quotes](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-133--a-code-written-answer-to-which-pokemon-should-i-replace-with-smogon-quotes)
+- **professor-VGC**, ADR 139: [A blind review of coaching answers by experienced players](https://github.com/Huarada/professor-VGC/blob/HEAD/ADR.md#adr-139--a-blind-review-of-coaching-answers-by-experienced-players)
 - **FLAMSA**, ADR 0190: [Publish and verify finite research attention pulses](https://github.com/Huarada/FLAMSA/blob/HEAD/docs/ADR.md#adr-0190---publish-and-verify-finite-research-attention-pulses)
 - **vocal-stress-copilot**, ADR 053: [Pin dependency versions and add a GitHub Actions CI workflow](https://github.com/Huarada/vocal-stress-copilot/blob/HEAD/ADR.md#adr-053--pin-dependency-versions-and-add-a-github-actions-ci-workflow)
 <!-- notas:end -->
